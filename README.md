@@ -19,7 +19,7 @@ on push to `main`; serves at both apex and `www`).
 | `ai-services/ocaas/` | OcaaS — Oversight as a Service (ongoing AI governance) |
 | `ai-services/automation/` | Automation — inbound contact, capture, routing, follow-up |
 | `404.html` | Not-found page (see "Soft-404" below) |
-| `transaction-intelligence/` | Product pages — Exit Readiness, Due Diligence, Franchise, Deal Room *(kept for SEO; the seller-facing products now live on [sellerdiligence.com](https://sellerdiligence.com))* |
+| `transaction-intelligence/` | Product pages — Exit Readiness, Due Diligence, Franchise *(kept for SEO; the seller-facing products now live on [sellerdiligence.com](https://sellerdiligence.com))* |
 | `assets/css/main.css` | Shared design system (navy/teal/gold tokens) |
 | `assets/js/main.js` | Nav, dropdown, mobile menu, scroll reveal |
 | `_redirects` | 301s for legacy short URLs → canonical two-level paths |
@@ -32,21 +32,20 @@ on push to `main`; serves at both apex and `www`).
 hand-editing the nav on the other pages.**
 
 There is no build step and no partial injector, so the `<nav>` block is
-hard-coded in full on every page. It has already drifted into three
-incompatible variants:
+hard-coded in full on every page. It has drifted into two incompatible
+variants:
 
-1. `index.html` — a "Services" dropdown plus external product links; no
-   Transaction Intelligence entries at all.
-2. Eight pages (`about/`, `advisory/`, both `ai-services/*`, four of the five
-   Transaction Intelligence pages) — a "Products" dropdown listing TI plus the
-   external products. **Omits Deal Room.**
-3. `transaction-intelligence/deal-room/` — includes Deal Room, drops the
-   external product links.
+1. Fourteen pages (`index.html`, `about/`, `advisory/*`, `infrastructure/`,
+   the `/ai-services/` hub) — a "Services" dropdown plus an "Assessment Tools"
+   dropdown of the external product domains.
+2. Seven pages (`ai-services/ai-implementation/`, `ai-services/automation/`,
+   `ai-services/ocaas/`, the four Transaction Intelligence pages) — a
+   "Products" dropdown listing Transaction Intelligence plus the external
+   product domains.
 
-The visible symptom: **Deal Room is reachable from the nav of exactly one page,
-its own.** That is what nav drift costs, and it shipped because nothing in this
-repo can block a merge or a deploy (no GitHub Actions, no Cloudflare build
-command, no branch protection).
+Every product-list change has to be made in both variants by hand (see #1).
+Drift like this ships because nothing in this repo can block a merge or a
+deploy (no GitHub Actions, no Cloudflare build command, no branch protection).
 
 Hand-copying the new AI Services links into all eleven pages would create a
 fourth variant and a fourth thing to keep in sync by hand. The real fix is to
@@ -107,10 +106,3 @@ label duplicated that badly, and could contradict it silently.
 ### Homepage — mobile
 
 <img src="docs/screenshots/home-mobile.png" alt="layer8techgroup.com homepage — mobile" width="280">
-
-### Deal Room product page
-
-Desktop and mobile captures live at
-[`docs/screenshots/deal-room-desktop.png`](docs/screenshots/deal-room-desktop.png)
-and
-[`docs/screenshots/deal-room-mobile.png`](docs/screenshots/deal-room-mobile.png).

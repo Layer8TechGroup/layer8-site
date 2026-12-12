@@ -27,3 +27,7 @@
 
 # Serve the no-slash form directly (200, not 308): roboticsreadiness.com links here without a trailing slash
 /advisory/ai-automation   /advisory/ai-automation/   200
+
+# Deal Room page removed (#32)
+/transaction-intelligence/deal-room/   /transaction-intelligence/   301
+/transaction-intelligence/deal-room    /transaction-intelligence/   301
