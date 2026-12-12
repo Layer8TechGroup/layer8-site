@@ -24,3 +24,6 @@
 /infrastructure/fiber             /infrastructure/                             301
 /infrastructure/access-control/   /infrastructure/                             301
 /infrastructure/access-control    /infrastructure/                             301
+
+# Serve the no-slash form directly (200, not 308): roboticsreadiness.com links here without a trailing slash
+/advisory/ai-automation   /advisory/ai-automation/   200
